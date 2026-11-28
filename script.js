@@ -347,6 +347,95 @@ async function loadLabPublications() {
   return papers.map((paper) => mapYamlPublication(paper)).filter(Boolean);
 }
 
+function conferenceFilterHref(venueText) {
+  const match = String(venueText || "").match(
+    /\b(CVPR|ECCV|ICCV|ICML|NeurIPS|ICLR|AAAI|WACV|BMVC|CoRL|TMLR)\b(?:\s+(\d{4}))?/i,
+  );
+
+  if (!match) {
+    return "./papers.html";
+  }
+
+  const params = new URLSearchParams();
+  params.set("venue", match[1]);
+  if (match[2]) {
+    params.set("year", match[2]);
+  }
+
+  return `./papers.html?${params.toString()}`;
+}
+
+function applyPublicationsQueryFromUrl() {
+  if (!publicationsList) {
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const venueParam = normalizeText(params.get("venue") || "");
+  const yearParam = normalizeText(params.get("year") || "");
+  const typeParam = normalizeText(params.get("type") || "");
+  const tagParam = normalizeText(params.get("tag") || "");
+  const queryParam = normalizeText(params.get("q") || params.get("query") || "");
+
+  let venueLabel = "";
+  if (venueParam && papersVenueSelect) {
+    const options = Array.from(papersVenueSelect.options)
+      .map((option) => option.value)
+      .filter(Boolean);
+    venueLabel =
+      options.find((option) => option.toLowerCase() === venueParam.toLowerCase()) ||
+      "";
+  }
+
+  let year = "";
+  if (yearParam && papersYearSelect) {
+    const years = Array.from(papersYearSelect.options).map((option) => option.value);
+    year = years.includes(yearParam) ? yearParam : "";
+  }
+
+  let type = "all";
+  if (typeParam && papersTypeSelect) {
+    const types = Array.from(papersTypeSelect.options).map((option) => option.value);
+    type = types.includes(typeParam) ? typeParam : "all";
+  }
+
+  let tag = "";
+  if (tagParam && papersTagSelect) {
+    const tags = Array.from(papersTagSelect.options).map((option) => option.value);
+    tag = tags.includes(tagParam) ? tagParam : "";
+  }
+
+  publicationsState = {
+    ...publicationsState,
+    query: queryParam,
+    type,
+    year,
+    venueLabel,
+    tag,
+    page: 0,
+  };
+
+  if (publicationsSearch) {
+    publicationsSearch.value = queryParam;
+  }
+  if (papersTypeSelect) {
+    papersTypeSelect.value = type;
+  }
+  if (papersYearSelect) {
+    papersYearSelect.value = year;
+  }
+  if (papersVenueSelect) {
+    papersVenueSelect.value = venueLabel;
+  }
+  if (papersTagSelect) {
+    papersTagSelect.value = tag;
+  }
+  for (const button of publicationsTypeButtons) {
+    const isActive = (button.dataset.publicationsType || "all") === type;
+    button.classList.toggle("is-active", isActive);
+  }
+}
+
 async function loadPublications() {
   if (!publicationsList || !publicationsStatus) {
     return;
@@ -358,6 +447,7 @@ async function loadPublications() {
   try {
     allPublications = dedupeEntries(await loadLabPublications());
     syncPapersSelectOptions(allPublications);
+    applyPublicationsQueryFromUrl();
     rerenderPublications();
 
     if (!allPublications.length) {
@@ -1039,9 +1129,10 @@ function highlightConferenceInText(text, venue) {
 function renderNewsItem(item) {
   const { datetime, label } = formatNewsDate(item.date);
   const body = highlightConferenceInText(item.text, item.venue);
-  const text = item.href
-    ? `<a href="${escapeHtml(item.href)}">${body}</a>`
-    : body;
+  const href = item.venue
+    ? conferenceFilterHref(item.venue)
+    : item.href || "./papers.html";
+  const text = `<a href="${escapeHtml(href)}">${body}</a>`;
 
   return `
     <li class="news-item">

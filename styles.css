@@ -1743,6 +1743,17 @@ code {
   letter-spacing: 0.12em;
 }
 
+.page-home .feature-kicker a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-home .feature-kicker a:hover {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
 .page-home .text-link {
   margin-top: 10px;
   font-size: 0.84rem;
