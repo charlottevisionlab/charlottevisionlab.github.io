@@ -6,6 +6,12 @@
     "href": "./papers.html?venue=NeurIPS&year=2026"
   },
   {
+    "date": "2026-08",
+    "venue": "TMLR 2026",
+    "text": "2 papers accepted to TMLR 2026.",
+    "href": "./papers.html?venue=TMLR&year=2026"
+  },
+  {
     "date": "2026-06",
     "venue": "ECCV 2026",
     "text": "9 papers accepted to ECCV 2026.",
