@@ -36,6 +36,20 @@
   keywords:
     - 3D
     - vlm
+- title: Anatomy-Preserving Unpaired Medical Image Translation via Shared Latent Anchoring
+  authors:
+    - Zhilin Zou
+    - Hieu Le
+    - Saumya Gupta
+    - Jingyi Xu
+    - Prateek Prasanna
+    - Chao Chen
+  venue: NeurIPS
+  year: 2026
+  thumbnail: https://hieulem.github.io/Paper/2026/imagetranslation_med.png
+  keywords:
+    - medical
+    - image-translation
 - title: Cast and Attached Shadow Detection via Iterative Light and Geometry Reasoning
   method-name: AttachShadowDetect
   authors:
@@ -67,7 +81,7 @@
   year: 2026
   thumbnail: https://hieulem.github.io/Paper/2025/CORA.png
   links:
-    arxiv: https://www.arxiv.org/pdf/2511.17755
+    arxiv: https://www.arxiv.org/abs/2511.17755
   keywords:
     - medical
     - segmentation
@@ -92,6 +106,9 @@
     - remote-sensing
     - counting
     - uncertainty
+  links:
+    arxiv: https://arxiv.org/pdf/2606.24786
+    code and data: https://github.com/dgominski/treematch
 - title: 'DnA: Denoising Attention for Visual Tasks'
   authors:
     - Ron Campos
@@ -138,6 +155,27 @@
   keywords:
     - 3D
     - efficient
+- title: Importance-Aware OBS Pruning for Diffusion Models
+  method-name: OBS-Pruning
+  authors:
+    - Ba-Thinh Lam
+    - Srijan Das
+    - Hieu Le
+  venue: NeurIPS
+  year: 2026
+  thumbnail: https://hieulem.github.io/Paper/2026/importance_aware_pruning.gif
+  links:
+    arxiv: https://arxiv.org/abs/2607.20048
+    project: https://sasukepn1999.github.io/importance-obs-pruning/
+  tldr: >-
+    A training-free pruning framework for diffusion models that uses spatial importance maps to
+    preserve semantically important regions under high compression.
+  keywords:
+    - diffusion-models
+    - model-compression
+    - pruning
+    - generative-models
+    - efficient
 - title: Learning to Weight Parameters for Data Attribution
   method-name: WeightAttribution
   authors:
@@ -155,23 +193,28 @@
     - generative-models
     - controllable
     - interpretability
-- title: 'LoRIF: Low-Rank Influence Functions for Scalable Training Data Attribution'
+- title: 'LoRIF: Pushing the Scalability Frontier of Training Data Attribution'
   method-name: LoRIF
   authors:
     - Shuangqi Li
     - Hieu Le
     - Jingyi Xu
     - Mathieu Salzmann
-  venue: Preprint
+  venue: NeurIPS
   year: 2026
   thumbnail: https://hieulem.github.io/Paper/2026/LoRIF.png
   links:
-    arxiv: https://arxiv.org/pdf/2601.21929
+    arxiv: https://arxiv.org/abs/2601.21929
+    code: https://github.com/doub7e/LoRIF
   keywords:
     - generative-models
     - controllable
     - interpretability
     - efficient
+  tldr: >-
+    LoRIF exploits low-rank structure in gradients and curvature to cut attribution storage and
+    query latency by up to 20x, making influence-function-based attribution practical for models up
+    to 70B parameters and datasets with millions of examples.
 - title: 'MedTet: An Online Motion Model for 4D Heart Reconstruction'
   authors:
     - Yihong Chen
@@ -196,6 +239,22 @@
     - illumination
     - implicit functions
     - medical
+- title: 'Mixture of Probes: Learning from Privileged Modalities in Multimodal LLMs Through Probing'
+  authors:
+    - Dominick Reilly
+    - Qiyu Wu
+    - Hiromi Wakaki
+    - Srijan Das
+    - Yuki Mistufuji
+  venue: NeurIPS 2026
+  year: 2026
+  thumbnail: https://srijandas07.github.io/images/MoP.png
+  links:
+    arxiv: https://arxiv.org/abs/2607.08839
+    code: https://github.com/Sony/MoP
+  tldr: >-
+    MoP learns from privileged training-time modalities through structured probing, preserving
+    modality-specific signals while improving cross-modal transfer at inference time.
 - title: 'MS-Temba : Multi-Scale Temporal Mamba for Efficient Temporal Action Detection'
   authors:
     - Arkaprava Sinha
@@ -230,6 +289,29 @@
   keywords:
     - video
     - action-modelling
+- title: Occlusion-Aware Text-to-Image Generation
+  method-name: AIBL
+  authors:
+    - Bach-Hoang Ngo
+    - Si-Tri Ngo
+    - Trung-Nghia Le
+    - Hieu Le
+  venue: NeurIPS
+  year: 2026
+  thumbnail: https://hieulem.github.io/Paper/2026/dense_occluded_layouts.gif
+  links:
+    arxiv: https://arxiv.org/pdf/2607.03488
+    project: https://bachngoh.github.io/AIBL
+  tldr: >-
+    We introduce a framework for generating dense scenes with overlapping objects while preserving
+    correct object counts. Combining layout-aware attention with an occlusion-balanced training
+    loss, our method prevents objects from merging and improves count accuracy while maintaining
+    image quality. We also introduce OverlapDepth-45K, a benchmark for evaluating generation under
+    dense occlusion.
+  keywords:
+    - diffusion-models
+    - generative-models
+    - occlusion
 - title: >-
     One Attention, One Scale: Phase-Aligned Rotary Positional Embeddings for Mixed-Resolution
     Diffusion Transformer
@@ -820,7 +902,7 @@
   year: 2024
   thumbnail: https://hieulem.github.io/Paper/ECCV24_MLPSS.png
   links:
-    arxiv: https://arxiv.org/pdf/2407.04036
+    arxiv: https://arxiv.org/abs/2407.04036
     code: https://github.com/cvlab-stonybrook/Beyond-Pixels
   method-name: Beyond-Pixels
   keywords:
@@ -1063,6 +1145,7 @@
   thumbnail: https://hieulem.github.io/Paper/cvpr23_fsod.png
   links:
     code: https://github.com/cvlab-stonybrook/TBD
+    paper: https://openaccess.thecvf.com/content/CVPR2023/papers/Xu_Generating_Features_With_Increased_Crop-Related_Diversity_for_Few-Shot_Object_Detection_CVPR_2023_paper.pdf
   keywords:
     - limited-data
     - controllable
