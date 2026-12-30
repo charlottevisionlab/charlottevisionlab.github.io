@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12",
+    "venue": "ICLR 2027",
+    "text": "Π-EGO accepted to ICLR 2027.",
+    "href": "./papers.html?venue=ICLR&year=2027"
+  },
+  {
     "date": "2026-09",
     "venue": "NeurIPS 2026",
     "text": "5 papers accepted to NeurIPS 2026.",
