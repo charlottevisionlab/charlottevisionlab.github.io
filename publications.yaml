@@ -17,6 +17,19 @@
 #   keywords:
 #     - video
 #
+- title: 'Π-EGO: Proxies as mediators for Poly-modal-Induced Egocentric Video Representation Learning'
+  authors:
+    - Wenhao Chi
+    - Arkaprava Sinha
+    - Dominick Reilly
+    - Hieu Le
+    - Srijan Das
+  venue: ICLR 2027
+  year: 2027
+  thumbnail: https://srijandas07.github.io/images/Uniego_new.png
+  links:
+    arxiv: https://arxiv.org/pdf/2606.20559
+    project: https://pi-ego.github.io
 - title: '3D FaceShell: Attribute Transfer in 3D Face Avatars as a VLM Defense Mechanism'
   authors:
     - Weston Bondurant
