@@ -30,6 +30,10 @@
   links:
     arxiv: https://arxiv.org/pdf/2606.20559
     project: https://pi-ego.github.io
+  tldr: >-
+    Π-EGO is a unified egocentric encoder trained via hierarchical distillation across ego-exo
+    viewpoints, modalities, and foundation models, using representation-specific proxies as
+    structured mediators.
 - title: '3D FaceShell: Attribute Transfer in 3D Face Avatars as a VLM Defense Mechanism'
   authors:
     - Weston Bondurant
@@ -461,23 +465,6 @@
   tldr: >-
     TIMEPROVE is a hybrid long-video reasoning framework that generates action-grounded hypotheses
     efficiently and verifies only sparse RGB evidence using an expensive VLM.
-- title: 'UNIEGO: Proxies as Mediators for Unified Egocentric Video Representation Learning'
-  authors:
-    - Wenhao Chi
-    - Arkaprava Sinha
-    - Dominick Reilly
-    - Hieu Le
-    - Srijan Das
-  venue: arXiv
-  year: 2026
-  thumbnail: https://srijandas07.github.io/images/Uniego_new.png
-  links:
-    arxiv: https://arxiv.org/pdf/2606.20559
-    code: https://github.com/Wenhao-Chi/UNIEGO
-  tldr: >-
-    UNIEGO is a unified egocentric encoder trained via hierarchical distillation across ego-exo
-    viewpoints, modalities, and foundation models, using representation-specific proxies as
-    structured mediators.
 - title: 'UniLACT: Depth-Aware RGB Latent Action Learning for Vision-Language-Action Models'
   authors:
     - Manish Kumar Govind
